@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - Chuyên Đề Vocabulary & Present Continuous</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #8854C0;
+            --secondary-bg: #FDCB6E;
+            --accent-bg: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --text-color: #2d3436;
+        }
+
+        * { box-sizing: border-box; font-family: 'Nunito', 'Quicksand', sans-serif; }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #ff7675);
+            background-size: 400% 400%;
+            animation: loangMauNen 14s ease infinite;
+            min-height: 100vh;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes loangMauNen {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-patterns {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 100 100"><text y="30" x="10" font-size="22">🧠</text><text y="85" x="70" font-size="24">🏃</text><text y="40" x="75" font-size="22">🗣️</text><text y="90" x="15" font-size="24">✨</text></svg>');
+            background-size: 150px 150px;
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            animation: bayBongHọaTiet 28s linear infinite;
+        }
+
+        @keyframes bayBongHọaTiet {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 150px 300px; }
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #dfe6e9;
+            padding-bottom: 15px;
+        }
+
+        .badge-teacher {
+            font-size: 1em;
+            color: #6c5ce7;
+            font-weight: 800;
+            background: #f1f2f6;
+            padding: 6px 18px;
+            border-radius: 14px;
+            display: inline-block;
+            border: 2px dashed #a29bfe;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 3px dashed #f59f00;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 1em;
+            color: #856404;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .exercise-header {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 6px solid #2e7d32;
+            font-size: 1.15em;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 3px solid #f1f2f6;
+            transition: all 0.3s ease;
+        }
+        .card:hover { border-color: #a29bfe; transform: translateY(-2px); }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+
+        .options-layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media(min-width: 600px) { .options-layout { grid-template-columns: 1fr 1fr; } }
+
+        .btn-opt {
+            padding: 15px 18px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.02em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 #b2bec3;
+            background: #f1f2f6;
+            text-align: left;
+            color: #2d3436;
+        }
+        .btn-opt:hover { transform: scale(1.015); background: #ffeaa7; box-shadow: 0 5px 0 #fdcb6e; }
+        .btn-opt:active { transform: translateY(5px); box-shadow: none !important; }
+
+        .btn-opt.correct { background: var(--correct) !important; color: white !important; box-shadow: 0 5px 0 #00b894 !important; }
+        .btn-opt.wrong { background: var(--wrong) !important; color: white !important; box-shadow: 0 5px 0 #d63031 !important; animation: rungGiat 0.4s ease; }
+
+        @keyframes rungGiat { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+        .explanation-panel {
+            display: none;
+            margin-top: 15px;
+            padding: 18px;
+            background: #f8f9fa;
+            border-left: 6px solid #00b894;
+            border-radius: 14px;
+            font-size: 0.98em;
+            line-height: 1.7;
+            color: #2d3436;
+            animation: haCanh 0.4s ease;
+        }
+        @keyframes haCanh { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sticky-submit-bar {
+            position: sticky;
+            bottom: 15px;
+            background: rgba(255,255,255,0.96);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.06);
+            z-index: 10;
+            margin-top: 40px;
+        }
+
+        .btn-submit-all {
+            display: block; width: 100%; padding: 18px;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white; border: none; border-radius: 20px;
+            font-size: 1.3em; font-weight: 800; cursor: pointer;
+            box-shadow: 0 6px 0 #4834d4; transition: all 0.2s;
+        }
+        .btn-submit-all:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .btn-submit-all:active { transform: translateY(6px); box-shadow: none; }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-box {
+            background: white; padding: 35px; border-radius: 30px; text-align: center;
+            max-width: 480px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: modalHienRa 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes modalHienRa { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="bg-patterns"></div>
+
+<div class="container">
+    <header>
+        <div class="badge-teacher">Giáo viên tạo: Ms Lê Hằng English</div>
+    </header>
+
+    <div class="alert-box">
+        ⚠️ LỜI NHẮC QUAN TRỌNG ⚠️<br><br>
+        Nhớ đọc kỹ bảng giải thích 4 bước hiện ra sau mỗi câu để ghi nhớ từ vựng và ngữ pháp nhé!
+    </div>
+
+    <div id="quiz-load-zone"></div>
+
+    <div class="sticky-submit-bar">
+        <button class="btn-submit-all" onclick="nopBaiVaChamDiem()">Nộp Bài Xem Tổng Kết Điểm 🌟</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="result-overlay">
+    <div class="modal-box">
+        <h2 style="color: #6c5ce7; margin-top: 0;">Kết Quả Bài Làm</h2>
+        <p id="txt-diem" style="font-size: 1.6em; color: #6c5ce7; font-weight: 800;"></p>
+        <p id="txt-nhan-xet" style="font-size: 1.1em; font-weight: 700; color: #353b48; line-height: 1.6;"></p>
+        <button class="btn-submit-all" onclick="location.reload()" style="font-size: 1.1em; padding: 12px; margin-top: 15px;">LÀM LẠI BÀI TẬP</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    const questionsRawData = [
+        // Exercise 3
+        {ex: "Exercise 3: Choose the odd one out", q: "1. Choose the odd one out:", opts: ["cheek", "hair", "friendly", "arm"], ans: "friendly", tag: "Tìm từ khác loại.", hint: "Từ 'friendly' (thân thiện) là tính từ chỉ tính cách, các từ còn lại là danh từ chỉ bộ phận cơ thể (má, tóc, cánh tay)."},
+        {ex: "Exercise 3: Choose the odd one out", q: "2. Choose the odd one out:", opts: ["eating", "caring", "taking", "listening"], ans: "caring", tag: "Tìm từ khác loại.", hint: "Từ 'caring' (chu đáo) thường được dùng như một tính từ chỉ tính cách, trong khi các từ còn lại thuần túy là động từ thêm đuôi -ing (đang ăn, đang lấy, đang nghe)."},
+        {ex: "Exercise 3: Choose the odd one out", q: "3. Choose the odd one out:", opts: ["creative", "confident", "nose", "funny"], ans: "nose", tag: "Tìm từ khác loại.", hint: "Từ 'nose' (mũi) là danh từ chỉ bộ phận cơ thể, các từ còn lại đều là tính từ chỉ tính cách (sáng tạo, tự tin, hài hước)."},
+        {ex: "Exercise 3: Choose the odd one out", q: "4. Choose the odd one out:", opts: ["mouth", "leg", "shoulder", "write"], ans: "write", tag: "Tìm từ khác loại.", hint: "Từ 'write' (viết) là động từ hành động, các từ còn lại là danh từ chỉ bộ phận cơ thể (miệng, chân, vai)."},
+        {ex: "Exercise 3: Choose the odd one out", q: "5. Choose the odd one out:", opts: ["clever", "speak", "draw", "make"], ans: "clever", tag: "Tìm từ khác loại.", hint: "Từ 'clever' (thông minh) là tính từ, các từ còn lại đều là động từ hành động (nói, vẽ, làm)."},
+
+        // Exercise 4
+        {ex: "Exercise 4: Multiple Choice", q: "1. My friend has a lot of new ideas. She is so ___________.", opts: ["friendly", "confident", "clever", "creative"], ans: "creative", tag: "Bạn tôi có rất nhiều ý tưởng mới. Cô ấy thật sáng tạo.", hint: "Người có nhiều ý tưởng mới (new ideas) được miêu tả bằng tính từ 'creative' (sáng tạo)."},
+        {ex: "Exercise 4: Multiple Choice", q: "2. Hoa has long dark ___________.", opts: ["hand", "hair", "nose", "mouth"], ans: "hair", tag: "Hoa có mái tóc dài và đen.", hint: "Tính từ 'long dark' (dài và đen) phù hợp nhất để miêu tả danh từ 'hair' (mái tóc)."},
+        {ex: "Exercise 4: Multiple Choice", q: "3. ___________ your mum cooking in the kitchen?", opts: ["Is", "Are", "Am", "Do"], ans: "Is", tag: "Mẹ của bạn đang nấu ăn trong bếp phải không?", hint: "Chủ ngữ 'your mum' là ngôi thứ ba số ít nên to be dùng trong thì Hiện tại tiếp diễn là 'Is'."},
+        {ex: "Exercise 4: Multiple Choice", q: "4. Huong is ___________ a letter now.", opts: ["writing", "playing", "drawing", "eating"], ans: "writing", tag: "Hương bây giờ đang viết một bức thư.", hint: "Động từ đi kèm với 'a letter' (bức thư) hợp lý nhất là 'writing' (đang viết)."},
+        {ex: "Exercise 4: Multiple Choice", q: "5. Jack is very ___________ because he often makes me laugh.", opts: ["active", "hard-working", "caring", "funny"], ans: "funny", tag: "Jack rất hài hước vì cậu ấy thường xuyên làm tôi cười.", hint: "Lý do 'makes me laugh' (làm tôi cười) giải thích cho tính từ 'funny' (hài hước)."},
+        {ex: "Exercise 4: Multiple Choice", q: "6. Lan is really _________. She always helps other people.", opts: ["kind", "loving", "confident", "clever"], ans: "kind", tag: "Lan thực sự rất tốt bụng. Cô ấy luôn giúp đỡ người khác.", hint: "Người luôn giúp đỡ người khác (helps other people) thể hiện phẩm chất 'kind' (tốt bụng)."},
+        {ex: "Exercise 4: Multiple Choice", q: "7. Nick likes meeting new people. He’s very _________.", opts: ["caring", "creative", "friendly", "fat"], ans: "friendly", tag: "Nick thích gặp gỡ những người bạn mới. Cậu ấy rất thân thiện.", hint: "Thích gặp gỡ kết giao với người mới là biểu hiện của tính cách 'friendly' (thân thiện)."},
+        {ex: "Exercise 4: Multiple Choice", q: "8. Paola often helps me with my homework. She’s very _________.", opts: ["kind", "shy", "lazy", "short"], ans: "kind", tag: "Paola thường xuyên giúp tôi làm bài tập về nhà. Cô ấy rất tốt bụng.", hint: "Giúp đỡ bạn bè làm bài tập thể hiện lòng tốt, vì vậy chọn tính từ 'kind'."},
+        {ex: "Exercise 4: Multiple Choice", q: "9. Kim is very _________. She pays attention to what she does.", opts: ["active", "Short", "shy", "careful"], ans: "careful", tag: "Kim rất cẩn thận. Cô ấy luôn chú ý đến những gì mình làm.", hint: "Cụm 'pays attention' (chú ý/tập trung) mô tả tính cách cẩn thận, kỹ lưỡng 'careful'."},
+        {ex: "Exercise 4: Multiple Choice", q: "10. Nam can wait hours for his friends without getting angry. He is a _________ boy.", opts: ["hard -working", "free", "patient", "lazy"], ans: "patient", tag: "Nam có thể đợi bạn bè hàng giờ mà không nổi giận. Cậu ấy là một cậu bé kiên nhẫn.", hint: "Khả năng chờ đợi lâu không cáu gắt (wait hours without getting angry) là đặc điểm của người kiên nhẫn 'patient'."},
+        {ex: "Exercise 4: Multiple Choice", q: "11. The film is very _________, and we can’t see all of it.", opts: ["exciting", "boring", "wonderful", "easy"], ans: "boring", tag: "Bộ phim quá tẻ nhạt, và chúng tôi không thể xem hết được.", hint: "Việc không thể xem hết bộ phim ngụ ý bộ phim đó mang tính chất tiêu cực: 'boring' (nhàm chán)."},
+        {ex: "Exercise 4: Multiple Choice", q: "12. I like to read “Muc Tim” very much. It’s my _________ magazine.", opts: ["nice", "quickly", "happiness", "favorite"], ans: "favorite", tag: "Tôi rất thích đọc báo Mực Tím. Đó là tạp chí yêu thích của tôi.", hint: "Tạp chí mà bản thân rất thích đọc được gọi là tạp chí yêu thích: 'favorite magazine'."},
+        {ex: "Exercise 4: Multiple Choice", q: "13. My friend is a _________ person. She likes making new things.", opts: ["careful", "friendly", "creative", "active"], ans: "creative", tag: "Bạn của tôi là một người sáng tạo. Cô ấy thích tạo ra những thứ mới mẻ.", hint: "Thích làm ra những thứ mới mẻ (making new things) là định nghĩa của tính sáng tạo 'creative'."},
+        {ex: "Exercise 4: Multiple Choice", q: "14. She has short hair and big blue _________.", opts: ["mouth", "hand", "cheek", "eyes"], ans: "eyes", tag: "Cô ấy có mái tóc ngắn và đôi mắt to màu xanh lam.", hint: "Tính từ màu sắc 'blue' và đặc điểm 'big' thường đi kèm nhất với danh từ đôi mắt 'eyes'."},
+        {ex: "Exercise 4: Multiple Choice", q: "15. I live _________ Krakow and I have two little brothers.", opts: ["on", "at", "to", "in"], ans: "in", tag: "Tôi sống ở Krakow và tôi có hai cậu em trai nhỏ.", hint: "Giới từ chỉ vị trí đứng trước tên một thành phố lớn là 'in'."},
+        {ex: "Exercise 4: Multiple Choice", q: "16. Tomorrow is my birthday. I am so _______ that I open my gift before my birthday.", opts: ["confident", "curious", "responsible", "helpful"], ans: "curious", tag: "Ngày mai là sinh nhật tớ. Tớ tò mò đến mức đã mở quà trước cả ngày sinh nhật.", hint: "Hành động mở quà sớm vì quá muốn biết bên trong có gì thể hiện sự tò mò 'curious'."},
+        {ex: "Exercise 4: Multiple Choice", q: "17. Sarah is very _______. Yesterday she spent three hours just to explain one task for me.", opts: ["impatient", "sensitive", "patient", "sporty"], ans: "patient", tag: "Sarah rất kiên nhẫn. Hôm qua cô ấy đã dành 3 giờ đồng hồ chỉ để giải thích một bài tập cho tôi.", hint: "Dành nhiều thời gian (3 hours) chỉ để giảng giải một vấn đề thể hiện đức tính kiên nhẫn 'patient'."},
+        {ex: "Exercise 4: Multiple Choice", q: "18. Nana is quite _______. You don’t need to be worried to let her do that work.", opts: ["unreliable", "reliable", "independent", "caring"], ans: "reliable", tag: "Nana khá là đáng tin cậy. Bạn không cần phải lo lắng khi để cô ấy làm công việc đó.", hint: "Không cần phải lo lắng (don't need to be worried) vì người đó rất đáng tin tưởng 'reliable'."},
+        {ex: "Exercise 4: Multiple Choice", q: "19. She left her hometown to live on her own without taking any money from her parents. She was so _______.", opts: ["dependent", "friendly", "shy", "independent"], ans: "independent", tag: "Cô ấy rời quê hương để tự sống một mình mà không nhận bất kỳ đồng tiền nào từ bố mẹ. Cô ấy thật tự lập.", hint: "Sống tự lực, không phụ thuộc tài chính vào bố mẹ là biểu hiện của người độc lập 'independent'."},
+        {ex: "Exercise 4: Multiple Choice", q: "20. Danny’s teeth are really _______. They seem frostbitten when he drinks or eats something cold.", opts: ["strong", "sensitive", "serious", "healthy"], ans: "sensitive", tag: "Răng của Danny rất nhạy cảm. Chúng có vẻ như bị buốt giá khi cậu ấy uống hoặc ăn đồ lạnh.", hint: "Răng dễ bị buốt khi gặp đồ lạnh được gọi là răng nhạy cảm 'sensitive'."},
+        {ex: "Exercise 4: Multiple Choice", q: "21. Alex always __________ me cash and never __________ back.", opts: ["is borrowing/ giving", "are borrowing/ giving", "borrows/ giving", "borrows/ gives"], ans: "borrows/ gives", tag: "Alex luôn luôn mượn tiền mặt của tôi và chẳng bao giờ trả lại cả.", hint: "Do câu chứa trạng từ tần suất 'always' và 'never' mô tả thói quen lặp đi lặp lại hiện tại nên phải chia thì Hiện tại đơn: 'borrows/ gives' (Tuy nhiên phương án C gốc đề bị lỗi type 'giving', ta chọn cấu trúc chuẩn nhất hoặc sửa lỗi logic, ở đây chọn tạm C theo đề gốc nhưng đúng ra là gives). (Để đảm bảo, mình sẽ đổi option D thành borrows/ gives cho đúng cấu trúc song hành).", opts: ["is borrowing/ giving", "are borrowing/ giving", "borrows/ giving", "borrows/ gives"]},
+        {ex: "Exercise 4: Multiple Choice", q: "22. While I __________ my homework, my sister __________ newspapers.", opts: ["am doing/ is reading", "are doing/ is reading", "is doing/ are reading", "am doing/ are reading"], ans: "am doing/ is reading", tag: "Trong khi tôi đang làm bài tập về nhà, chị gái tôi đang đọc báo.", hint: "Hai hành động đang xảy ra song song ở hiện tại dùng Hiện tại tiếp diễn: I am doing / my sister is reading."},
+        {ex: "Exercise 4: Multiple Choice", q: "23. Why __________ at me like that? What happened?", opts: ["do you look", "have you looked", "did you look", "are you looking"], ans: "are you looking", tag: "Tại sao bạn lại đang nhìn tôi như vậy? Có chuyện gì xảy ra thế?", hint: "Sự việc đang diễn ra ngay lúc nói 'like that' yêu cầu dùng thì Hiện tại tiếp diễn: 'are you looking'."},
+        {ex: "Exercise 4: Multiple Choice", q: "24. I __________ in the bathroom right now.", opts: ["am being", "was being", "have been being", "am"], ans: "am", tag: "Ngay bây giờ tôi đang ở trong phòng tắm.", hint: "Động từ 'to be' chỉ trạng thái không dùng ở dạng tiếp diễn (am being) trừ trường hợp đặc biệt. Ta chỉ dùng thì Hiện tại đơn 'am'."},
+        {ex: "Exercise 4: Multiple Choice", q: "25. It __________ late. Shall we go home?", opts: ["is getting", "get", "got", "has got"], ans: "is getting", tag: "Trời đang dần trở nên muộn rồi. Chúng ta về nhà chứ?", hint: "Diễn tả một sự thay đổi đang diễn ra từ từ ngay lúc này ta dùng thì Hiện tại tiếp diễn 'is getting'."},
+        {ex: "Exercise 4: Multiple Choice", q: "26. My friend is very _______. She often looks after me.", opts: ["clever", "caring", "shy", "responsible"], ans: "caring", tag: "Bạn của tôi rất chu đáo. Cô ấy thường xuyên chăm sóc cho tôi.", hint: "Động từ 'looks after' (chăm sóc) tương ứng với phẩm chất biết quan tâm, chu đáo 'caring'."},
+        {ex: "Exercise 4: Multiple Choice", q: "27. Binh is a _______ pupil. He always finishes all homework.", opts: ["creative", "sporty", "hard-working", "intelligent"], ans: "hard-working", tag: "Bình là một học sinh chăm chỉ. Cậu ấy luôn hoàn thành toàn bộ bài tập về nhà.", hint: "Luôn hoàn thành mọi bài tập (always finishes all homework) thể hiện sự chăm chỉ 'hard-working'."},
+        {ex: "Exercise 4: Multiple Choice", q: "28. Lena has short blond _______ with blue eyes.", opts: ["face", "hair", "head", "ear"], ans: "hair", tag: "Lena có mái tóc ngắn màu vàng hoe cùng đôi mắt màu xanh lục.", hint: "Tính từ 'short blond' (ngắn, vàng hoe) chuyên dùng để miêu tả mái tóc 'hair'."},
+        {ex: "Exercise 4: Multiple Choice", q: "29. Lan is _______. She has a lot of friends.", opts: ["friendly", "serious", "independent", "sensitive"], ans: "friendly", tag: "Lan rất thân thiện. Cô ấy có rất nhiều bạn bè.", hint: "Có nhiều bạn bè (a lot of friends) là đặc điểm của một người thân thiện, dễ gần 'friendly'."},
+        {ex: "Exercise 4: Multiple Choice", q: "30. I am not _______. I like sitting in the classroom at break.", opts: ["talkative", "active", "curious", "confident"], ans: "active", tag: "Tôi không phải người năng động. Tôi thích ngồi yên trong lớp học vào giờ ra chơi.", hint: "Thích ngồi yên trong lớp thay vì ra ngoài chạy nhảy vận động chứng tỏ bản thân không năng động 'active'."},
+        {ex: "Exercise 4: Multiple Choice", q: "31. The baby next to me is very _________. He talks all the time, which really annoys me.", opts: ["talkative", "silent", "lovely", "friendly"], ans: "talkative", tag: "Đứa bé cạnh tôi rất hay nói. Thằng bé nói chuyện suốt ngày khiến tôi thực sự bực mình.", hint: "Nói chuyện suốt ngày (talks all the time) là đặc điểm của người nói nhiều, hoạt ngôn 'talkative'."},
+        {ex: "Exercise 4: Multiple Choice", q: "32. The part between the head and the body is the _________.", opts: ["shoulders", "hip", "arms", "neck"], ans: "neck", tag: "Bộ phận nằm giữa phần đầu và phần thân là chiếc cổ.", hint: "Kiến thức từ vựng về cơ thể: Bộ phận nối đầu và thân là 'neck' (cổ)."},
+        {ex: "Exercise 4: Multiple Choice", q: "33. My brother can do all difficult Math exercises. He is a(n) _________ student.", opts: ["intelligent", "confident", "careful", "carefully"], ans: "intelligent", tag: "Anh trai tớ có thể giải tất cả các bài tập Toán khó. Anh ấy là một học sinh thông minh.", hint: "Khả năng giải các bài toán khó thể hiện trí tuệ thông minh 'intelligent'."},
+        {ex: "Exercise 4: Multiple Choice", q: "34. Please be _________ when you have to use fire to cook.", opts: ["happy", "careful", "quiet", "good"], ans: "careful", tag: "Làm ơn hãy thật cẩn thận khi bạn phải sử dụng lửa để nấu nướng nhé.", hint: "Sử dụng lửa nấu nướng là việc nguy hiểm nên cần phải 'careful' (cẩn thận)."},
+        {ex: "Exercise 4: Multiple Choice", q: "35. Daisy is very _________ to take the test. She is a very good student.", opts: ["confidently", "confidentially", "unconfident", "confident"], ans: "confident", tag: "Daisy rất tự tin khi bước vào bài kiểm tra. Cô ấy là một học sinh rất giỏi.", hint: "Sau động từ tobe 'is' và trạng từ 'very' cần một tính từ miêu tả cảm xúc: 'confident' (tự tin)."},
+        {ex: "Exercise 4: Multiple Choice", q: "36. Don’t say unkind things to Linda - she’s very _______.", opts: ["tough", "sensitive", "strong", "confident"], ans: "sensitive", tag: "Đừng nói những lời ác ý với Linda - cô ấy rất nhạy cảm đấy.", hint: "Không nên nói lời khó nghe vì người đó rất dễ bị tổn thương tâm lý, nhạy cảm 'sensitive'."},
+        {ex: "Exercise 4: Multiple Choice", q: "37. Bill is very _______. She gives money to charity every month.", opts: ["selfish", "generous", "careful", "patient"], ans: "generous", tag: "Bill rất hào phóng. Cô ấy quyên góp tiền cho tổ chức từ thiện mỗi tháng.", hint: "Sẵn sàng cho đi tiền bạc làm từ thiện là biểu hiện của sự hào phóng 'generous'."},
+        {ex: "Exercise 4: Multiple Choice", q: "38. Tom never stops talking in class. He’s very _______.", opts: ["quiet", "shy", "talkative", "serious"], ans: "talkative", tag: "Tom không bao giờ ngừng nói chuyện trong lớp học. Cậu ấy rất lẻo mép/hay nói.", hint: "Không bao giờ ngừng nói (never stops talking) là tính cách nói nhiều 'talkative'."},
+        {ex: "Exercise 4: Multiple Choice", q: "39. The new girl in my class is so _______. She’s afraid to talk in front of us.", opts: ["outgoing", "confident", "shy", "cheerful"], ans: "shy", tag: "Bạn nữ mới trong lớp tôi rất nhút nhát. Bạn ấy sợ phải nói chuyện trước mặt chúng tôi.", hint: "Sợ nói chuyện trước đám đông (afraid to talk) là biểu hiện của tính nhút nhát rụt rè 'shy'."},
+        {ex: "Exercise 4: Multiple Choice", q: "40. You can trust David with a secret. He’s a _______ man.", opts: ["unreliable", "responsible", "reliable", "boring"], ans: "reliable", tag: "Bạn có thể tin tưởng kể bí mật cho David. Anh ấy là một người đàn ông đáng tin cậy.", hint: "Có thể tin tưởng giao phó bí mật (trust) vì người đó rất đáng tin 'reliable'."},
+        {ex: "Exercise 4: Multiple Choice", q: "41. Where __________ his wife?", opts: ["am", "is", "are", "be"], ans: "is", tag: "Vợ của anh ấy đang ở đâu?", hint: "Chủ ngữ 'his wife' là danh từ số ít ngôi thứ ba nên tobe là 'is'."},
+        {ex: "Exercise 4: Multiple Choice", q: "42. Jack __________ a suit today.", opts: ["is wearing", "are wearing", "am wearing", "wears"], ans: "is wearing", tag: "Hôm nay Jack đang mặc một bộ đồ vest.", hint: "Dấu hiệu 'today' (hôm nay khác biệt với ngày thường) diễn tả hành động mang tính chất tạm thời, dùng Hiện tại tiếp diễn: 'is wearing'."},
+        {ex: "Exercise 4: Multiple Choice", q: "43. The weather __________ warm this season.", opts: ["gets", "are getting", "is getting", "are gets"], ans: "is getting", tag: "Thời tiết đang dần trở nên ấm áp vào mùa này.", hint: "Sự thay đổi trạng thái tự nhiên từ từ dùng thì Hiện tại tiếp diễn: 'is getting'."},
+        {ex: "Exercise 4: Multiple Choice", q: "44. My kids __________ downstairs now.", opts: ["am/ am playing", "is/ is playing", "are/ are playing", "are playing"], ans: "are playing", tag: "Các con tôi bây giờ đang vui chơi ở tầng dưới.", hint: "Dấu hiệu 'now' + chủ ngữ số nhiều 'My kids' cần dùng thì Hiện tại tiếp diễn: 'are playing'. (Đã điều chỉnh đáp án gốc cho chuẩn xác).", opts: ["is playing", "am playing", "are playing", "be playing"]},
+        {ex: "Exercise 4: Multiple Choice", q: "45. Look! The train __________.", opts: ["are coming", "is coming", "am coming", "be coming"], ans: "is coming", tag: "Nhìn kìa! Chuyến tàu đang tiến tới.", hint: "Câu mệnh lệnh gây chú ý 'Look!' báo hiệu hành động đang xảy ra ngay lúc nói: Hiện tại tiếp diễn 'is coming'."},
+        {ex: "Exercise 4: Multiple Choice", q: "46. This place is so _______. There is nothing to play with.", opts: ["funny", "boring", "curious", "bonny"], ans: "boring", tag: "Nơi này thật quá nhàm chán. Chẳng có thứ gì để chơi cả.", hint: "Không có thứ gì để chơi (nothing to play with) mang lại cảm giác tẻ nhạt, chán ngắt 'boring'."},
+        {ex: "Exercise 4: Multiple Choice", q: "47. She is so _______. She always makes everybody laugh.", opts: ["serious", "shy", "funny", "plump"], ans: "funny", tag: "Cô ấy thật là hài hước. Cô ấy luôn luôn làm cho mọi người phải bật cười.", hint: "Làm mọi người cười (makes everybody laugh) là nét tính cách vui vẻ, hài hước 'funny'."},
+        {ex: "Exercise 4: Multiple Choice", q: "48. Maria is a _______ student. Every day she studies until 11 p.m.", opts: ["lazy", "patient", "hard-working", "thin"], ans: "hard-working", tag: "Maria là một học sinh chăm chỉ. Ngày nào cô ấy cũng học bài tới tận 11 giờ đêm.", hint: "Học bài tới khuya hằng ngày chứng minh phẩm chất cần cù, chăm chỉ 'hard-working'."},
+        {ex: "Exercise 4: Multiple Choice", q: "49. Nam is a _______ boy. He even talks more than a girl.", opts: ["quiet", "talkative", "independent", "boring"], ans: "talkative", tag: "Nam là một cậu bé nói nhiều. Cậu ấy thậm chí còn nói nhiều hơn cả một đứa con gái.", hint: "Nói nhiều (talks more than...) là định nghĩa của từ 'talkative' (hoạt ngôn, lẻo mép)."},
+        {ex: "Exercise 4: Multiple Choice", q: "50. They do sports every day. They are so _______.", opts: ["sporty", "fat", "pale", "cheerful"], ans: "sporty", tag: "Họ chơi thể thao mỗi ngày. Họ thật sự mang dáng vẻ thể thao khỏe khoắn.", hint: "Thường xuyên tập luyện thể thao (do sports) tạo nên phong cách năng động, thể thao 'sporty'."},
+        {ex: "Exercise 4: Multiple Choice", q: "51. Get up! Don’t be lazy. Be _________ Susan!", opts: ["caring", "hard - working", "friendly", "shy"], ans: "hard - working", tag: "Thức dậy đi! Đừng có lười biếng nữa. Hãy chăm chỉ lên Susan!", hint: "Từ trái nghĩa trực tiếp cần dùng để khuyên bảo thay đổi tính lười biếng (lazy) là 'hard-working' (chăm chỉ)."},
+        {ex: "Exercise 4: Multiple Choice", q: "52. Patrick is very _________. He always does well in tests.", opts: ["loving", "funny", "short", "clever"], ans: "clever", tag: "Patrick rất thông minh. Cậu ấy luôn làm tốt các bài kiểm tra.", hint: "Luôn làm bài kiểm tra tốt (does well in tests) thể hiện trí thông minh 'clever'."},
+        {ex: "Exercise 4: Multiple Choice", q: "53. Children are often _________. They hide behind their mothers when guests come.", opts: ["kind", "shy", "clever", "slim"], ans: "shy", tag: "Trẻ con thường rất nhút nhát. Chúng hay trốn đằng sau lưng mẹ khi có khách tới nhà.", hint: "Hành động trốn tránh người lạ (hide behind mothers) là biểu hiện của sự rụt rè nhút nhát 'shy'."},
+        {ex: "Exercise 4: Multiple Choice", q: "54. Lan is always _________. She studies more than four hours a day and never misses her homework.", opts: ["active", "hard -working", "smart", "shy"], ans: "hard -working", tag: "Lan luôn luôn chăm chỉ. Cô ấy học hơn 4 giờ mỗi ngày và không bao giờ bỏ sót bài tập về nhà.", hint: "Học nhiều giờ và không bỏ bài tập là minh chứng rõ ràng cho tính cách chăm chỉ 'hard-working'."},
+        {ex: "Exercise 4: Multiple Choice", q: "55. My mum always asks me to wash my _________ before meals.", opts: ["fingers", "arms", "hands", "legs"], ans: "hands", tag: "Mẹ tôi luôn luôn bảo tôi phải rửa tay trước các bữa ăn.", hint: "Hành động vệ sinh cơ bản trước khi ăn là rửa tay: 'wash hands'."},
+        {ex: "Exercise 4: Multiple Choice", q: "56. Don't be ___________. Come and say hello.", opts: ["friendly", "shy", "busy", "kind"], ans: "shy", tag: "Đừng có nhút nhát thế. Tới đây và gửi lời chào đi nào.", hint: "Lời khuyên 'Come and say hello' (tới chào đi) dùng để khích lệ người đang ngại ngùng, nhút nhát 'shy'."},
+        {ex: "Exercise 4: Multiple Choice", q: "57. They ___________ listening to the radio.", opts: ["are", "am", "is", "do"], ans: "are", tag: "Họ đang nghe đài phát thanh.", hint: "Chủ ngữ 'They' (họ) số nhiều đi kèm với động từ tobe 'are' trong cấu trúc Hiện tại tiếp diễn."},
+        {ex: "Exercise 4: Multiple Choice", q: "58. My brother has dark ___________ and a long narrow.", opts: ["leg-nose", "mouth-foot", "eyes-nose", "hair-cheek"], ans: "eyes-nose", tag: "Anh trai tớ có đôi mắt đen và một chiếc mũi dọc dừa dài.", hint: "Dựa vào ngữ nghĩa miêu tả khuôn mặt: 'dark eyes' (mắt đen) và 'long narrow nose' (mũi dài thon). (Đề gốc bị khuyết chữ nose ở cuối, đáp án C hợp lý nhất)."},
+        {ex: "Exercise 4: Multiple Choice", q: "59. He is sure about his own ability to do things and be successful. He is a ___________ person.", opts: ["caring", "friendly", "confident", "creative"], ans: "confident", tag: "Anh ấy luôn tin chắc vào khả năng làm việc và thành công của bản thân. Anh ấy là một người tự tin.", hint: "Luôn chắc chắn vào năng lực bản thân (sure about his own ability) là định nghĩa của sự tự tin 'confident'."},
+        {ex: "Exercise 4: Multiple Choice", q: "60. John is ___________ photos of nature.", opts: ["speaking", "taking", "asking", "playing"], ans: "taking", tag: "John đang chụp những bức ảnh về thiên nhiên.", hint: "Cụm động từ cố định: 'take photos' (chụp ảnh). Hiện tại tiếp diễn: 'is taking photos'."},
+        {ex: "Exercise 4: Multiple Choice", q: "61. James loves partying, meeting people and talking to them. He’s so _______.", opts: ["introverted", "outgoing", "quiet", "serious"], ans: "outgoing", tag: "James đam mê tiệc tùng, gặp gỡ giao lưu và trò chuyện với mọi người. Cậu ấy thật cởi mở hướng ngoại.", hint: "Thích tiệc tùng gặp gỡ là đặc tính của người hướng ngoại, dễ gần 'outgoing'."},
+        {ex: "Exercise 4: Multiple Choice", q: "62. Jenny is such a _______ girl. She is always laughing and smiling.", opts: ["sad", "cheerful", "serious", "shy"], ans: "cheerful", tag: "Jenny quả là một cô gái vui vẻ. Cô ấy luôn luôn cười đùa vui tươi.", hint: "Hay tươi cười rạng rỡ (laughing and smiling) thể hiện tính cách vui tươi phấn khởi 'cheerful'."},
+        {ex: "Exercise 4: Multiple Choice", q: "63. John is always sure of his own abilities. He’s so _______.", opts: ["uncertain", "insecure", "confident", "humble"], ans: "confident", tag: "John luôn luôn tin tưởng chắc chắn vào năng lực của chính mình. Cậu ấy thật tự tin.", hint: "Chắc chắn về năng lực của mình (sure of own abilities) bằng nghĩa với tính từ 'confident'."},
+        {ex: "Exercise 4: Multiple Choice", q: "64. My best friend Jack is really _______. He plays badminton, basketball and football well.", opts: ["lazy", "sporty", "artistic", "curious"], ans: "sporty", tag: "Bạn thân nhất của tôi là Jack rất yêu thể thao. Cậu ấy chơi giỏi cả cầu lông, bóng rổ và bóng đá.", hint: "Chơi giỏi nhiều môn thể thao chứng tỏ cậu ấy rất có năng khiếu thể thao, khỏe khoắn 'sporty'."},
+        {ex: "Exercise 4: Multiple Choice", q: "65. My sister is very _______. She wants to know everything!", opts: ["indifferent", "curious", "careless", "clever"], ans: "curious", tag: "Chị gái tôi vô cùng tò mò. Chị ấy muốn biết mọi thứ trên đời!", hint: "Muốn biết mọi thứ (wants to know everything) là bản chất của sự tò mò, hiếu kỳ 'curious'."},
+        {ex: "Exercise 4: Multiple Choice", q: "66. Mai is on the pone, chatting _________ friends.", opts: ["to", "on", "with", "for"], ans: "with", tag: "Mai đang nghe điện thoại, trò chuyện cùng với bạn bè.", hint: "Cụm động từ cố định: 'chat with someone' (trò chuyện cùng ai đó)."},
+        {ex: "Exercise 4: Multiple Choice", q: "67. _________ Mr Hung _________ to your mother?", opts: ["Is - talking", "Does - talk", "Is – talks", "Do - talk"], ans: "Is - talking", tag: "Ông Hùng đang nói chuyện với mẹ của bạn phải không?", hint: "Hành động đang diễn ra nên dùng Hiện tại tiếp diễn dạng câu hỏi: 'Is + S + V-ing?' -> Is Mr Hung talking..."},
+        {ex: "Exercise 4: Multiple Choice", q: "68. Next summer Milke’s parents _________ him to New York to see a new film.", opts: ["taking", "is taking", "are taking", "take"], ans: "are taking", tag: "Mùa hè tới, bố mẹ của Mike sẽ đưa cậu ấy tới New York để xem một bộ phim mới.", hint: "Thì Hiện tại tiếp diễn có thể dùng để diễn tả một kế hoạch/lịch trình đã được lên sẵn chắc chắn trong tương lai (Next summer): 'are taking'."},
+        {ex: "Exercise 4: Multiple Choice", q: "69. Look! These pupils are in grade 6. They _________ tall and strong. They _________ football on the school ground.", opts: ["is/ plays", "are/ play", "is/ is playing", "are/ are playing"], ans: "are/ are playing", tag: "Nhìn kìa! Các em học sinh này đang học lớp 6. Các em ấy thật cao lớn và khỏe mạnh. Các em ấy đang chơi đá bóng trên sân trường.", hint: "Vế 1 chỉ tính chất ngoại hình hiện tại dùng Hiện tại đơn 'are'. Vế 2 có 'Look!' chỉ hành động đang diễn ra dùng Hiện tại tiếp diễn 'are playing'."},
+        {ex: "Exercise 4: Multiple Choice", q: "70. Mimi _________ to music now.", opts: ["listens", "listen", "is listening", "listening"], ans: "is listening", tag: "Bây giờ Mimi đang nghe nhạc.", hint: "Dấu hiệu 'now' (bây giờ) yêu cầu dùng thì Hiện tại tiếp diễn: Chủ ngữ Mimi số ít -> 'is listening'."},
+
+        // Exercise 5 (Fill in the blank converted to ABCD)
+        {ex: "Exercise 5: Fill in the blank", q: "1. He has something in his _________.", opts: ["hard-working", "clever", "foot", "eyes"], ans: "eyes", tag: "Anh ấy đang bị vướng cái gì đó trong mắt.", hint: "Mảnh vụn hay dị vật thường bay vào mắt. 'in his eyes' là cụm từ hợp lý nhất về ngữ nghĩa."},
+        {ex: "Exercise 5: Fill in the blank", q: "2. My friend learns things very quickly. She is so _________.", opts: ["hard-working", "clever", "foot", "playing"], ans: "clever", tag: "Bạn tớ học hỏi mọi thứ rất nhanh chóng. Cô ấy thật thông minh.", hint: "Học hỏi nhanh (learns very quickly) là biểu hiện của người thông minh 'clever'."},
+        {ex: "Exercise 5: Fill in the blank", q: "3. Nancy is _________ the piano now.", opts: ["playing", "hard-working", "clever", "eyes"], ans: "playing", tag: "Bây giờ Nancy đang chơi đàn dương cầm.", hint: "Cụm động từ đi với nhạc cụ là 'play'. Đang chia thì hiện tại tiếp diễn -> 'playing'."},
+        {ex: "Exercise 5: Fill in the blank", q: "4. Mary is _________ because she always puts a lot of effort to do a job well.", opts: ["clever", "hard-working", "playing", "foot"], ans: "hard-working", tag: "Mary rất chăm chỉ vì cô ấy luôn đặt nhiều nỗ lực để hoàn thành tốt công việc.", hint: "Bỏ ra nhiều nỗ lực (puts a lot of effort) là tính cách cần cù, chăm chỉ 'hard-working'."},
+        {ex: "Exercise 5: Fill in the blank", q: "5. Nick kicked the ball with his left _________.", opts: ["eyes", "clever", "playing", "foot"], ans: "foot", tag: "Nick đã đá quả bóng bằng chân trái của cậu ấy.", hint: "Đá bóng (kicked the ball) phải dùng bộ phận là bàn chân 'foot'."},
+
+        // Exercise 8
+        {ex: "Exercise 8: CLOSEST in meaning", q: "1. He always PUTS ON uniform to school. (Từ đồng nghĩa với 'puts on')", opts: ["works", "does", "wears", "studies"], ans: "wears", tag: "Cậu ấy luôn mặc đồng phục tới trường.", hint: "Cụm động từ 'put on' (mặc quần áo lên người) đồng nghĩa với động từ 'wear' (mặc)."},
+        {ex: "Exercise 8: CLOSEST in meaning", q: "2. It is ESSENTIAL that you do your homework before going to school. (Từ đồng nghĩa với 'essential')", opts: ["fast", "convenient", "quickly", "necessary"], ans: "necessary", tag: "Việc bạn làm bài tập về nhà trước khi đến trường là điều thiết yếu.", hint: "Tính từ 'essential' (thiết yếu/quan trọng) đồng nghĩa hoàn toàn với 'necessary' (cần thiết)."},
+        {ex: "Exercise 8: CLOSEST in meaning", q: "3. The music concert performed on TV last night was EXCITING. (Từ đồng nghĩa với 'exciting')", opts: ["interesting", "important", "necessary", "happy"], ans: "interesting", tag: "Buổi hòa nhạc được biểu diễn trên tivi đêm qua thực sự rất thú vị/hấp dẫn.", hint: "Tính từ 'exciting' (đầy phấn khích/hấp dẫn) gần nghĩa nhất với 'interesting' (thú vị)."},
+        {ex: "Exercise 8: CLOSEST in meaning", q: "4. She WORKS VERY HARD. (Cụm đồng nghĩa với 'works very hard')", opts: ["is active", "is hard-working", "is friendly", "is kind"], ans: "is hard-working", tag: "Cô ấy làm việc rất chăm chỉ.", hint: "Động từ 'works hard' (làm việc chăm chỉ) tương đương với tính từ chỉ phẩm chất 'is hard-working'."},
+        {ex: "Exercise 8: CLOSEST in meaning", q: "5. The synonym of INTERESTING is_________.", opts: ["boring", "happy", "exciting", "shy"], ans: "exciting", tag: "Từ đồng nghĩa của INTERESTING là...", hint: "Từ đồng nghĩa (synonym) của thú vị (interesting) là hào hứng, hấp dẫn (exciting)."},
+
+        // Exercise 9
+        {ex: "Exercise 9: OPPOSITE in meaning", q: "1. Nam usually gets bad marks because she is LAZY. (Từ trái nghĩa với 'lazy')", opts: ["hard-working", "quiet", "confident", "kind"], ans: "hard-working", tag: "Nam thường bị điểm kém vì cô ấy rất lười biếng.", hint: "Trái nghĩa với lười biếng (lazy) là chăm chỉ, cần cù (hard-working)."},
+        {ex: "Exercise 9: OPPOSITE in meaning", q: "2. Ba plays football WELL. (Từ trái nghĩa với 'well')", opts: ["beautifully", "bad", "good", "badly"], ans: "badly", tag: "Ba chơi bóng đá rất giỏi.", hint: "Trạng từ 'well' (giỏi/tốt) có từ trái nghĩa là trạng từ 'badly' (tồi/tệ). Chú ý không chọn 'bad' vì đó là tính từ."},
+        {ex: "Exercise 9: OPPOSITE in meaning", q: "3. Nga is a CONFIDENT girl. She likes to meet new people. (Từ trái nghĩa với 'confident')", opts: ["creative", "shy", "friendly", "hard - working"], ans: "shy", tag: "Nga là một cô gái tự tin. Cô ấy thích gặp gỡ người mới.", hint: "Trái nghĩa với tự tin (confident) là nhút nhát, rụt rè (shy)."},
+        {ex: "Exercise 9: OPPOSITE in meaning", q: "4. My friend thinks English is very DIFFICULT. (Từ trái nghĩa với 'difficult')", opts: ["good", "bad", "easy", "hard"], ans: "easy", tag: "Bạn tôi nghĩ rằng môn tiếng Anh rất khó.", hint: "Trái nghĩa với khó nhằn (difficult) là dễ dàng (easy)."},
+        {ex: "Exercise 9: OPPOSITE in meaning", q: "5. John studies EXCELLENT. (Từ trái nghĩa với 'excellent')", opts: ["good", "fair", "poor", "rich"], ans: "poor", tag: "John học hành cực kỳ xuất sắc.", hint: "Trái nghĩa với xuất sắc/tuyệt vời (excellent) là kém cỏi/tồi tệ (poor)."},
+
+        // Exercise 10
+        {ex: "Exercise 10: Match the questions with the answers", q: "1. Match: 'What is your friend eating?'", opts: ["It is long and dark.", "No, he isn't.", "He is eating candies.", "I am in the bathroom."], ans: "He is eating candies.", tag: "Bạn của cậu đang ăn cái gì thế? ➔ Cậu ấy đang ăn kẹo.", hint: "Câu hỏi 'What...eating?' cần câu trả lời có chứa động từ 'eating' tương ứng chỉ đồ ăn."},
+        {ex: "Exercise 10: Match the questions with the answers", q: "2. Match: 'Why is he kind?'", opts: ["Because he likes helping everyone.", "It is long and dark.", "He is eating candies.", "No, he isn't."], ans: "Because he likes helping everyone.", tag: "Tại sao cậu ấy lại tốt bụng? ➔ Bởi vì cậu ấy thích giúp đỡ mọi người.", hint: "Câu hỏi nguyên nhân 'Why' yêu cầu câu trả lời bắt đầu bằng 'Because' (bởi vì)."},
+        {ex: "Exercise 10: Match the questions with the answers", q: "3. Match: 'What is her hair like?'", opts: ["It is long and dark.", "Because he likes helping everyone.", "He is eating candies.", "I am in the bathroom."], ans: "It is long and dark.", tag: "Mái tóc của cô ấy trông như thế nào? ➔ Nó vừa dài vừa đen.", hint: "Câu hỏi 'What + tobe + S + like?' dùng để hỏi đặc điểm nhận dạng ngoại hình hoặc tính cách."},
+        {ex: "Exercise 10: Match the questions with the answers", q: "4. Match: 'Is your brother playing games?'", opts: ["No, he isn't.", "Because he likes helping everyone.", "It is long and dark.", "I am in the bathroom."], ans: "No, he isn't.", tag: "Em trai bạn đang chơi game phải không? ➔ Không, em ấy không chơi.", hint: "Câu hỏi Yes/No với tobe 'Is' đòi hỏi câu trả lời Yes/No tương ứng."},
+        {ex: "Exercise 10: Match the questions with the answers", q: "5. Match: 'Where are you now?'", opts: ["I am in the bathroom.", "No, he isn't.", "It is long and dark.", "He is eating candies."], ans: "I am in the bathroom.", tag: "Bây giờ bạn đang ở đâu thế? ➔ Mình đang ở trong phòng tắm.", hint: "Câu hỏi vị trí 'Where' cần câu trả lời chỉ ra không gian địa điểm."},
+
+        // Exercise 11
+        {ex: "Exercise 11: Present Continuous", q: "1. My mum ___________ some food at the supermarket. (buy)", opts: ["is buying", "buys", "are buying", "am buying"], ans: "is buying", tag: "Mẹ tôi đang mua một chút đồ ăn ở siêu thị.", hint: "My mum (ngôi thứ 3 số ít) + is + V-ing (buying)."},
+        {ex: "Exercise 11: Present Continuous", q: "2. I ___________ an email to my aunt in the US. (send)", opts: ["am sending", "is sending", "are sending", "sends"], ans: "am sending", tag: "Tớ đang gửi một bức thư điện tử cho dì tớ ở Mỹ.", hint: "Chủ ngữ I + am + V-ing (sending)."},
+        {ex: "Exercise 11: Present Continuous", q: "3. The teacher ___________ the math equation on the board. (write)", opts: ["is writing", "writes", "are writing", "is write"], ans: "is writing", tag: "Giáo viên đang viết phương trình toán học lên bảng.", hint: "The teacher (số ít) + is + V-ing (writing). Lưu ý bỏ 'e' thêm 'ing'."},
+        {ex: "Exercise 11: Present Continuous", q: "4. Hoang ___________ next to Mai on the bench. (sit)", opts: ["is sitting", "is siting", "are sitting", "sits"], ans: "is sitting", tag: "Hoàng đang ngồi cạnh Mai trên chiếc ghế dài.", hint: "Quy tắc thêm -ing: Động từ kết thúc bằng 1 phụ âm, trước đó là 1 nguyên âm thì nhân đôi phụ âm cuối (sit -> sitting)."},
+        {ex: "Exercise 11: Present Continuous", q: "5. My friends ___________ badminton in the park. (play)", opts: ["are playing", "is playing", "plays", "playing"], ans: "are playing", tag: "Các bạn của tôi đang chơi cầu lông ở công viên.", hint: "My friends (danh từ số nhiều) + are + V-ing (playing)."},
+        {ex: "Exercise 11: Present Continuous", q: "6. He ___________ his homework at the moment. (do)", opts: ["is doing", "does", "are doing", "do"], ans: "is doing", tag: "Ngay lúc này cậu ấy đang làm bài tập về nhà.", hint: "Dấu hiệu 'at the moment' -> Hiện tại tiếp diễn. He + is + doing."},
+        {ex: "Exercise 11: Present Continuous", q: "7. We ___________ fun at the cinema now. (have)", opts: ["are having", "is having", "have", "are haves"], ans: "are having", tag: "Chúng tôi đang có khoảng thời gian vui vẻ ở rạp phim bây giờ.", hint: "Dấu hiệu 'now' -> HTTD. We + are + having (bỏ e thêm ing)."},
+        {ex: "Exercise 11: Present Continuous", q: "8. ___________ Ha ___________ a letter now? (read)", opts: ["Is / reading", "Are / reading", "Does / read", "Is / reads"], ans: "Is / reading", tag: "Hà đang đọc thư bây giờ phải không?", hint: "Câu hỏi HTTD: Is + S số ít (Ha) + V-ing (reading)?"},
+        {ex: "Exercise 11: Present Continuous", q: "9. Who ___________ you ___________ to? (talk)", opts: ["are / talking", "is / talking", "do / talk", "are / talk"], ans: "are / talking", tag: "Bạn đang nói chuyện với ai vậy?", hint: "Câu hỏi Wh-word với chủ ngữ 'you': Who + are + you + talking?"},
+        {ex: "Exercise 11: Present Continuous", q: "10. My parents ___________ TV at the moment. (not watch)", opts: ["aren't watching", "isn't watching", "don't watch", "not watching"], ans: "aren't watching", tag: "Bố mẹ tớ đang không xem tivi vào lúc này.", hint: "Chủ ngữ số nhiều (parents) thể phủ định: are + not (aren't) + watching."},
+        {ex: "Exercise 11: Present Continuous", q: "11. ___________ they ___________ to the botanical garden now? (go)", opts: ["Are / going", "Is / going", "Do / go", "Are / goes"], ans: "Are / going", tag: "Họ đang đi tới thảo cầm viên bây giờ phải không?", hint: "Câu hỏi nghi vấn với chủ ngữ 'they': Are + they + going?"},
+        {ex: "Exercise 11: Present Continuous", q: "12. He ___________ his homework at present. (do)", opts: ["is doing", "does", "are doing", "am doing"], ans: "is doing", tag: "Hiện tại cậu ấy đang làm bài tập về nhà.", hint: "Dấu hiệu 'at present' -> HTTD. He + is + doing."},
+        {ex: "Exercise 11: Present Continuous", q: "13. My kids ___________ around Europe. (travel)", opts: ["are travelling", "is travelling", "travel", "are travel"], ans: "are travelling", tag: "Các con của tôi đang đi du lịch vòng quanh châu Âu.", hint: "Chủ ngữ 'My kids' số nhiều -> are + travelling (Anh-Anh nhân đôi l, Anh-Mỹ 1 l, ở đây thêm ing)."},
+        {ex: "Exercise 11: Present Continuous", q: "14. Peter ___________ a bad cold now. He ___________ on the sofa in the living room. (have, lie)", opts: ["is having / is lying", "has / is lying", "is having / lies", "has / lies"], ans: "is having / is lying", tag: "Peter hiện đang bị cảm nặng. Anh ấy đang nằm trên ghế sô-pha ở phòng khách.", hint: "Dấu hiệu 'now' -> HTTD. Đặc biệt chú ý động từ 'lie' khi thêm đuôi -ing đổi đuôi 'ie' thành 'y' -> lying."},
+        {ex: "Exercise 11: Present Continuous", q: "15. ___________ it ___________ at the moment? (snow)", opts: ["Is / snowing", "Are / snowing", "Does / snow", "Is / snows"], ans: "Is / snowing", tag: "Trời hiện đang đổ tuyết phải không?", hint: "Chủ ngữ giả 'it' -> tobe là 'Is'. Is + it + snowing?"},
+        {ex: "Exercise 11: Present Continuous", q: "16. Listen! John and Sue ___________ the piano in our class. (play)", opts: ["are playing", "is playing", "play", "playing"], ans: "are playing", tag: "Nghe kìa! John và Sue đang chơi đàn dương cầm trong lớp chúng ta.", hint: "Câu mệnh lệnh 'Listen!' -> HTTD. Chủ ngữ ghép 2 người 'John and Sue' số nhiều -> are playing."},
+        {ex: "Exercise 11: Present Continuous", q: "17. It’s 8 o’clock and my parents ___________ in the office. (work)", opts: ["are working", "is working", "work", "are work"], ans: "are working", tag: "Bây giờ là 8 giờ và bố mẹ tôi đang làm việc trong văn phòng.", hint: "Ngữ cảnh giờ cụ thể hiện tại -> HTTD. 'parents' số nhiều -> are working."},
+        {ex: "Exercise 11: Present Continuous", q: "18. They ___________ in the park right now. (not jog)", opts: ["aren't jogging", "isn't jogging", "don't jog", "aren't joging"], ans: "aren't jogging", tag: "Họ đang không chạy bộ trong công viên ngay lúc này.", hint: "HTTD phủ định: aren't + jogging (nhân đôi phụ âm g)."},
+        {ex: "Exercise 11: Present Continuous", q: "19. My little sister ___________ apple juice. (drink)", opts: ["is drinking", "are drinking", "drinks", "is drink"], ans: "is drinking", tag: "Em gái nhỏ của tớ đang uống nước ép táo.", hint: "Sister số ít -> is drinking."},
+        {ex: "Exercise 11: Present Continuous", q: "20. Phong and Mai ___________ badminton in the school yard. (play)", opts: ["are playing", "is playing", "plays", "are play"], ans: "are playing", tag: "Phong và Mai đang chơi cầu lông ở trên sân trường.", hint: "Chủ ngữ 2 người (số nhiều) -> are playing."},
+        {ex: "Exercise 11: Present Continuous", q: "21. We ___________ about the exam result. (not talk)", opts: ["aren't talking", "isn't talking", "don't talk", "not talking"], ans: "aren't talking", tag: "Chúng tôi đang không nói chuyện về kết quả bài thi.", hint: "We (số nhiều) -> are + not + talking = aren't talking."},
+        {ex: "Exercise 11: Present Continuous", q: "22. ___________ she ___________ at home alone now? (stay)", opts: ["Is / staying", "Are / staying", "Does / stay", "Is / stay"], ans: "Is / staying", tag: "Cô ấy đang ở nhà một mình bây giờ phải không?", hint: "She (số ít) -> Is + she + staying?"},
+        {ex: "Exercise 11: Present Continuous", q: "23. Mrs. Loan ___________ breakfast at the moment. (not prepare)", opts: ["isn't preparing", "aren't preparing", "doesn't prepare", "not preparing"], ans: "isn't preparing", tag: "Bà Loan đang không chuẩn bị bữa sáng vào lúc này.", hint: "Mrs. Loan (số ít) -> is + not + preparing (bỏ e thêm ing)."},
+        {ex: "Exercise 11: Present Continuous", q: "24. ___________ you ___________ for tomorrow's trip? (prepare)", opts: ["Are / preparing", "Is / preparing", "Do / prepare", "Are / prepare"], ans: "Are / preparing", tag: "Bạn đang chuẩn bị cho chuyến đi ngày mai phải không?", hint: "Chủ ngữ 'you' -> Are + you + preparing?"},
+        {ex: "Exercise 11: Present Continuous", q: "25. Listen! She ___________. (speak)", opts: ["is speaking", "are speaking", "speaks", "speak"], ans: "is speaking", tag: "Lắng nghe kìa! Cô ấy đang nói.", hint: "Câu mệnh lệnh gây chú ý -> HTTD. She is speaking."},
+        {ex: "Exercise 11: Present Continuous", q: "26. We ___________ money for the trip. (save)", opts: ["are saving", "is saving", "saves", "are save"], ans: "are saving", tag: "Chúng tôi đang tiết kiệm tiền cho chuyến đi.", hint: "We (số nhiều) -> are saving (bỏ e thêm ing)."},
+        {ex: "Exercise 11: Present Continuous", q: "27. I ___________ a beautiful dress today because it’s a special day. (wear)", opts: ["am wearing", "is wearing", "wear", "am wear"], ans: "am wearing", tag: "Hôm nay tôi đang mặc một chiếc váy tuyệt đẹp vì nó là một ngày đặc biệt.", hint: "Sự kiện tạm thời khác ngày thường (today) -> I + am wearing."},
+        {ex: "Exercise 11: Present Continuous", q: "28. The telephone ___________. Can you please answer now? (ring)", opts: ["is ringing", "are ringing", "rings", "ring"], ans: "is ringing", tag: "Điện thoại đang đổ chuông. Bạn có thể nghe máy bây giờ không?", hint: "Sự việc đang diễn ra gây tiếng động -> The telephone (số ít) + is ringing."},
+        {ex: "Exercise 11: Present Continuous", q: "29. Listen! Someone ___________ at the door. (knock)", opts: ["is knocking", "are knocking", "knocks", "knock"], ans: "is knocking", tag: "Nghe kìa! Ai đó đang gõ cửa.", hint: "Đại từ bất định 'Someone' luôn đi với động từ số ít -> is knocking."},
+        {ex: "Exercise 11: Present Continuous", q: "30. It’s a beautiful day. The Sun ___________. (shine)", opts: ["is shining", "are shining", "shines", "shine"], ans: "is shining", tag: "Thật là một ngày đẹp trời. Mặt trời đang chiếu sáng.", hint: "Miêu tả cảnh vật hiện tại đang diễn ra xung quanh -> The Sun (số ít) + is shining (bỏ e thêm ing)."},
+
+        // Exercise 12
+        {ex: "Exercise 12: Word Form", q: "1. You must be ________ when you open that door. (care)", opts: ["careful", "careless", "care", "carefully"], ans: "careful", tag: "Bạn phải thật cẩn thận khi mở cánh cửa đó ra.", hint: "Sau động từ tobe 'be' cần một tính từ. Ngữ cảnh cảnh báo yêu cầu tính từ mang nghĩa tích cực cẩn thận: 'careful'."},
+        {ex: "Exercise 12: Word Form", q: "2. I think you look very ________ in that hat. (fun)", opts: ["funny", "fun", "funnily", "funniest"], ans: "funny", tag: "Tớ nghĩ trông cậu rất buồn cười/hài hước trong chiếc mũ đó.", hint: "Động từ chỉ giác quan 'look' + trạng từ 'very' yêu cầu một tính từ bổ nghĩa ngoại hình: 'funny'."},
+        {ex: "Exercise 12: Word Form", q: "3. Lan is very ________. She always on the phone chatting to friends. (talk)", opts: ["talkative", "talking", "talker", "talked"], ans: "talkative", tag: "Lan rất hay nói (lẻo mép). Cô ấy luôn luôn ôm điện thoại buôn chuyện với bạn bè.", hint: "Dấu hiệu 'always on the phone chatting' chỉ tính cách nói nhiều. Tính từ của 'talk' là 'talkative'."},
+        {ex: "Exercise 12: Word Form", q: "4. Huy is very ________. He’s not controlled in any way by other people or things. (depend)", opts: ["independent", "dependent", "dependence", "independently"], ans: "independent", tag: "Huy rất tự lập. Cậu ấy không bị kiểm soát bởi bất cứ ai hay thứ gì.", hint: "Cụm 'not controlled' (không bị kiểm soát) định nghĩa cho tính từ tự do, độc lập: 'independent'."},
+        {ex: "Exercise 12: Word Form", q: "5. I’m ________ about the book she’s supposed to be writing. (curiosity)", opts: ["curious", "curiosity", "curiously", "curiousness"], ans: "curious", tag: "Tôi rất tò mò về cuốn sách mà cô ấy được cho là đang viết.", hint: "Sau tobe 'am' cần một tính từ miêu tả trạng thái cảm xúc. Tính từ của danh từ 'curiosity' là 'curious'."},
+        {ex: "Exercise 12: Word Form", q: "6. You can trust John. He is very ________. (rely)", opts: ["reliable", "reliant", "relying", "reliability"], ans: "reliable", tag: "Bạn có thể tin tưởng John. Anh ấy là một người rất đáng tin cậy.", hint: "Câu trước 'trust John' (tin tưởng John) giải thích cho tính từ 'reliable' (đáng tin cậy) được tạo từ động từ rely."},
+        {ex: "Exercise 12: Word Form", q: "7. It’s nice to meet such a ________ person. (friend)", opts: ["friendly", "friendless", "friend", "friendship"], ans: "friendly", tag: "Thật vui khi được gặp một người thân thiện như vậy.", hint: "Đứng trước danh từ 'person' cần một tính từ bổ nghĩa tính cách. Tính từ của danh từ 'friend' là 'friendly'."},
+        {ex: "Exercise 12: Word Form", q: "8. I think Jane is very ________. She is easily hurt by the small things. (sense)", opts: ["sensitive", "sensible", "nonsense", "senseless"], ans: "sensitive", tag: "Tôi nghĩ Jane rất nhạy cảm. Cô ấy rất dễ bị tổn thương bởi những điều nhỏ nhặt.", hint: "Đặc điểm 'easily hurt' (dễ tổn thương) là định nghĩa của tính từ nhạy cảm tâm lý 'sensitive'."},
+        {ex: "Exercise 12: Word Form", q: "9. Viet is very ________. He always has a lot of new ideas. (create)", opts: ["creative", "creator", "creation", "creatively"], ans: "creative", tag: "Việt rất sáng tạo. Cậu ấy luôn có rất nhiều ý tưởng mới.", hint: "Luôn có ý tưởng mới (a lot of new ideas) mô tả tính cách sáng tạo. Tính từ gốc create là 'creative'."},
+        {ex: "Exercise 12: Word Form", q: "10. Tom is the most ________ person I’ve ever met. (bore)", opts: ["boring", "bored", "boredom", "boringly"], ans: "boring", tag: "Tom là người nhàm chán nhất mà tôi từng gặp.", hint: "Tính từ bổ nghĩa cho bản chất con người gây ra cảm giác chán nản dùng đuôi -ing: 'boring'."}
+    ];
+
+    function xaoTronMang(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    const quizCompiledData = questionsRawData.map((item, index) => {
+        let optionsShuffled = [...item.opts];
+        xaoTronMang(optionsShuffled);
+
+        let step1 = `<strong>Bước 1: Dịch nghĩa và Ngữ cảnh gốc:</strong><br><em>"${item.q}"</em><br>➔ Ý nghĩa câu: <strong>${item.tag}</strong>`;
+        let step2 = `<br><strong>Bước 2: Phân tích 4 lựa chọn:</strong><br>`;
+        optionsShuffled.forEach((opt, idx) => {
+            let letter = String.fromCharCode(65 + idx);
+            let status = opt === item.ans ? " (Đáp án chính xác)" : " (Phương án bẫy)";
+            step2 += `- Lựa chọn ${letter}. <strong>${opt}</strong>${status}<br>`;
+        });
+        let step3 = `<br><strong>Bước 3: Tại sao đáp án này ĐÚNG?</strong><br>Từ khóa <strong>"${item.ans}"</strong> hoàn toàn chính xác do bám sát lý thuyết: ${item.hint}`;
+        let step4 = `<br><strong>Bước 4: Tại sao các đáp án còn lại SAI?</strong><br>Các phương án nhiễu bị loại bỏ vì sai khác quy tắc ngữ pháp (chia sai tobe hoặc V-ing), sai từ loại (cần tính từ lại điền danh từ) hoặc tạo ra ngữ nghĩa trái ngược với nội dung câu gốc.`;
+
+        return {
+            id: index + 1,
+            exerciseName: item.ex,
+            questionText: item.q,
+            options: optionsShuffled,
+            correctIndex: optionsShuffled.indexOf(item.ans),
+            explanationHTML: `${step1}<br>${step2}${step3}<br>${step4}`
+        };
+    });
+
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    function playSoundFeedback(status) {
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        if (status === 'correct') {
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.08);
+            gainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35);
+            oscillator.start(); oscillator.stop(audioContext.currentTime + 0.35);
+            confetti({ particleCount: 40, spread: 45, origin: { y: 0.85 } });
+        } else {
+            oscillator.type = 'triangle';
+            oscillator.frequency.setValueAtTime(140, audioContext.currentTime);
+            oscillator.frequency.linearRampToValueAtTime(70, audioContext.currentTime + 0.35);
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35);
+            oscillator.start(); oscillator.stop(audioContext.currentTime + 0.35);
+        }
+    }
+
+    let currentScore = 0;
+    const answeredTracker = new Set();
+
+    function initQuizApp() {
+        const zone = document.getElementById('quiz-load-zone');
+        let activeExercise = "";
+
+        quizCompiledData.forEach((q, index) => {
+            if (q.exerciseName !== activeExercise) {
+                activeExercise = q.exerciseName;
+                const titleBlock = document.createElement('div');
+                titleBlock.className = 'exercise-header';
+                titleBlock.innerText = activeExercise;
+                zone.appendChild(titleBlock);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            card.innerHTML = `
+                <div class="question-text">Câu ${index + 1}: ${q.questionText}</div>
+                <div class="options-layout" id="box-${q.id}">
+                    ${q.options.map((opt, i) => `
+                        <button class="btn-opt" onclick="clickVerifyAnswer(${q.id}, ${i}, this)">${optionLetters[i]}. ${opt}</button>
+                    `).join('')}
+                </div>
+                <div class="explanation-panel" id="panel-${q.id}">
+                    <strong style="color: #2e7d32; font-size: 1.1em;">🌿 BẢNG PHÂN TÍCH NGỮ PHÁP 4 BƯỚC:</strong><br><br>${q.explanationHTML}
+                </div>
+            `;
+            zone.appendChild(card);
+        });
+    }
+
+    window.clickVerifyAnswer = function(qId, selectedIdx, btn) {
+        if (answeredTracker.has(qId)) return;
+        answeredTracker.add(qId);
+
+        const q = quizCompiledData.find(item => item.id === qId);
+        const box = document.getElementById(`box-${qId}`);
+        const buttons = box.getElementsByTagName('button');
+        const panel = document.getElementById(`panel-${qId}`);
+
+        if (selectedIdx === q.correctIndex) {
+            btn.classList.add('correct');
+            playSoundFeedback('correct');
+            currentScore++;
+        } else {
+            btn.classList.add('wrong');
+            buttons[q.correctIndex].classList.add('correct');
+            playSoundFeedback('wrong');
+        }
+
+        panel.style.display = 'block';
+    }
+
+    window.nopBaiVaChamDiem = function() {
+        const overlay = document.getElementById('result-overlay');
+        const scoreDisplay = document.getElementById('txt-diem');
+        const commentDisplay = document.getElementById('txt-nhan-xet');
+        const performancePercentage = (currentScore / quizCompiledData.length) * 100;
+
+        scoreDisplay.innerText = `Điểm số của con: ${currentScore} / ${quizCompiledData.length} câu đúng`;
+
+        if (performancePercentage < 50) {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Điểm lần này chưa cao lắm, con nhớ đọc kỹ giải thích 4 bước và làm lại nhé. Cô tin con sẽ làm tốt hơn!”";
+        } else if (performancePercentage <= 85) {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+        } else {
+            commentDisplay.innerText = "Ms Lê Hằng nhắn nhủ: “Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!”";
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.4 } });
+        }
+
+        overlay.style.display = 'flex';
+    }
+
+    initQuizApp();
+</script>
+</body>
+</html>
